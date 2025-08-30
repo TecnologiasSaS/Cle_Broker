@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Contacto - Cle_Broker</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="inmobiliaria, contacto, venta, arriendo, propiedades, casas, apartamentos, bogotá" name="keywords">
+  <meta content="Contáctanos para encontrar tu hogar ideal. Venta y arriendo de casas, apartamentos y oficinas en Bogotá y Colombia." name="description">
+
+  <!-- Favicons -->
+  <link href="img/32.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+  <!-- Bootstrap CSS File -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Libraries CSS Files -->
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Main Stylesheet File -->
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Estilos mejorados para Contacto */
+    
+    /* NUEVO: Estilo para la sección de contacto horizontal (similar a Services Star) */
+    .contact-services-section {
+      padding: 60px 0;
+    }
+    
+    .contact-service-card {
+      border-radius: 12px;
+      padding: 30px 25px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    
+    .contact-service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, #3282F6, #2eca6a);
+      transition: width 0.3s ease;
+    }
+    
+    .contact-service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(50, 130, 246, 0.15);
+    }
+    
+    .contact-service-card:hover::before {
+      width: 100%;
+      opacity: 0.05;
+    }
+    
+    .contact-service-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+      justify-content: center;
+    }
+    
+    .contact-service-icon {
+      padding: 15px;
+      margin-right: 15px;
+      background: linear-gradient(135deg, #3282F6, #2eca6a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 70px;
+      height: 70px;
+      box-shadow: 0 5px 15px rgba(50, 130, 246, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .contact-service-card:hover .contact-service-icon {
+      transform: scale(1.1);
+    }
+    
+    .contact-service-icon span {
+      font-size: 30px;
+      color: white;
+    }
+    
+    .contact-service-title {
+      flex-grow: 1;
+      text-align: left;
+    }
+    
+    .contact-service-title .title-c {
+      font-size: 20px;
+      margin: 0;
+      color: #3282F6;
+      font-weight: 700;
+    }
+    
+    .contact-service-body {
+      flex-grow: 1;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-service-body .content-c {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .contact-service-footer {
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-service-footer .link-a {
+      color: #3282F6;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+    
+    .contact-service-footer .link-a:hover {
+      color: #2eca6a;
+    }
+    
+    .contact-service-footer .link-a span {
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    
+    .contact-service-footer .link-a:hover span {
+      transform: translateX(5px);
+    }
+    
+    .contact-map {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    /* NUEVO ESTILO PARA EL FORMULARIO (estilo Call to Action) */
+    .contact-form-cta {
+      background: linear-gradient(135deg, rgba(50, 130, 246, 0.9) 0%, rgba(46, 202, 106, 0.9) 100%);
+      border-radius: 12px;
+      padding: 50px;
+      color: white;
+      box-shadow: 0 15px 35px rgba(50, 130, 246, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+    
+    .contact-form-cta::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(45deg);
+      top: -50%;
+      left: -50%;
+      z-index: 1;
+      animation: shimmer 8s infinite linear;
+    }
+    
+    @keyframes shimmer {
+      0% {
+        transform: rotate(45deg) translateX(-50%) translateY(-50%);
+      }
+      100% {
+        transform: rotate(45deg) translateX(50%) translateY(50%);
+      }
+    }
+    
+    .contact-form-cta > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-form-cta .title-a {
+      color: white;
+    }
+    
+    .contact-form-cta .form-control {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 8px;
+      padding: 15px 20px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    .contact-form-cta .form-control:focus {
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+    
+    .contact-form-cta label {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .btn-contact-cta {
+      background: white;
+      color: #3282F6;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-contact-cta:hover {
+      background: #f8f9fa;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      color: #2eca6a;
+    }
+    
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f8f9fa;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    .social-icon:hover {
+      background: #3282F6;
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    /* Nuevos estilos para el footer */
+    .section-footer {
+      background-color: #3282F6;
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .section-footer .color-text-a,
+    .section-footer .color-a {
+      color: white !important;
+    }
+    
+    .section-footer .w-title-a {
+      color: white !important;
+    }
+    
+    .section-footer .list-unstyled a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.3s;
+    }
+    
+    .section-footer .list-unstyled a:hover {
+      color: white;
+      text-decoration: none;
+    }
+    
+    footer {
+      background-color: #2a6fd3;
+      color: white;
+      padding: 20px 0;
+    }
+    
+    footer .copyright,
+    footer .credits,
+    footer .credits a {
+      color: white !important;
+    }
+    
+    /* Mejoras visuales adicionales */
+    .icon-title {
+      color: #3282F6;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .btn-link {
+      color: #3282F6;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .btn-link:hover {
+      color: #2eca6a;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-form-cta {
+        padding: 30px;
+      }
+      
+      .contact-service-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .contact-service-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .contact-service-title {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="click-closed"></div>
+
+<!--/ Nav Star /-->
+<nav class="navbar navbar-default navbar-trans navbar-expand-lg fixed-top">
+  <div class="container">
+    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
+      aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="navbar-brand" href="index.html">
+      <img src="img/sinfondologo.png" alt="Cle_Broker" style="height: 160px;">
+    </a>
+    <div class="navbar-collapse collapse justify-content-center" id="navbarDefault">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="sobre-nosotros.html">Sobre Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="contacto.html">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="servicios.html">Servicios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </li>
+      </ul>
+    </div>
+    <!-- Eliminado el botón de búsqueda (lupa) -->
+  </div>
+</nav>
+<!--/ Nav End /-->
+
+<!--/ Carousel Star /-->
+<div class="intro intro-carousel" style="height: 95vh;">
+  <div id="carousel" class="owl-carousel owl-theme">
+    <div class="carousel-item-a intro-item bg-image" style="background-image: url(img/contact2.jpg)">
+      <div class="overlay overlay-a"></div>
+      <div class="intro-content display-table">
+        <div class="table-cell">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-8 mx-auto text-center">
+                <div class="intro-body">
+                  <h1 class="intro-title mb-2">Contáctanos</h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--/ Carousel end /-->
+
+<div class="col-md-12 col-lg-4">
+  <nav aria-label="breadcrumb" class="breadcrumb-box d-flex justify-content-lg-end">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="index.html">Inicio</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        Contacto
+      </li>
+    </ol>
+  </nav>
+</div>
+
+  <!--/ Contact Star /-->
+  <section class="contact">
+    <div class="container">
+      <div class="row">
+        
+        <!-- NUEVA SECCIÓN: Contacto horizontal con estilo de Services Star -->
+        <div class="col-sm-12 section-t8 contact-services-section">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="title-wrap d-flex justify-content-between">
+                <div class="title-box">
+                  <h2 class="title-a">Nuestros Canales de Contacto</h2>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Escríbenos -->
+            <div class="col-md-4">
+              <div class="contact-service-card">
+                <div class="contact-service-header">
+                  <div class="contact-service-icon">
+                    <span class="ion-ios-paper-plane"></span>
+                  </div>
+                  <div class="contact-service-title">
+                    <h2 class="title-c">Escríbenos</h2>
+                  </div>
+                </div>
+                <div class="contact-service-body">
+                  <p class="content-c">
+                    Ponte en contacto con nosotros por correo electrónico o teléfono. Estamos disponibles para responder todas tus consultas.
+                  </p>
+                </div>
+                <div class="contact-service-footer">
+                  <p class="mb-1">
+                    <a href="mailto:cle23gallo@gmail.com">cle23gallo@gmail.com</a>
+                  </p>
+                  <p class="mb-1">
+                    <a href="tel:+573003137616">+57 300 3137 616</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Visítanos -->
+<div class="col-md-4">
+  <div class="contact-service-card">
+    <div class="contact-service-header">
+      <div class="contact-service-icon">
+  <span class="fa fa-map-marker"></span>
+</div>
+      <div class="contact-service-title">
+        <h2 class="title-c">Visítanos</h2>
+      </div>
+    </div>
+    <div class="contact-service-body">
+      <p class="content-c">
+        Agenda una cita en nuestra oficina principal en Bogotá. Te atenderemos personalmente para asesorarte en tu búsqueda inmobiliaria.
+      </p>
+    </div>
+    <div class="contact-service-footer">
+      <p class="mb-1">Bogotá, Colombia</p>
+    </div>
+  </div>
+</div>
+
+<!-- Redes Sociales -->
+<div class="col-md-4">
+  <div class="contact-service-card">
+    <div class="contact-service-header">
+      <div class="contact-service-icon">
+  <span class="fa fa-share-alt"></span>
+</div>
+      <div class="contact-service-title">
+        <h2 class="title-c">Síguenos</h2>
+      </div>
+    </div>
+    <div class="contact-service-body">
+      <p class="content-c">
+        Mantente actualizado con nuestras últimas propiedades y noticias del sector inmobiliario a través de nuestras redes sociales.
+      </p>
+    </div>
+    <div class="contact-service-footer">
+      <div class="socials-footer">
+        <a href="https://www.facebook.com/clemencia.gallocastillo.5?rdid=sZ3pIjxP7txkswYE&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1F2x97pYGb%2F#" class="social-icon" aria-label="Facebook">
+          <i class="fa fa-facebook" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/gallocastilloclemencia/?igsh=cjdzZTN0c2NsaDBj" class="social-icon" aria-label="Instagram">
+          <i class="fa fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=573003137616" class="social-icon" aria-label="WhatsApp">
+          <i class="fa fa-whatsapp" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Formulario de contacto con estilo Call to Action -->
+        <div class="col-sm-12">
+          <div class="contact-form-cta">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="title-wrap d-flex justify-content-center">
+                  <div class="title-box">
+                    <h2 class="title-a">Envíanos un mensaje</h2>
+                    <p class="color-text-a" style="color: rgba(255, 255, 255, 0.9) !important;">Estamos listos para ayudarte a encontrar tu propiedad ideal</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <form class="form-a">
+                  <div id="sendmessage">¡Tu mensaje ha sido enviado! Te contactaremos pronto.</div>
+                  <div id="errormessage"></div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <div class="form-group">
+                        <label for="inputName">Nombre completo</label>
+                        <input type="text" name="name" class="form-control form-control-lg form-control-a" id="inputName" placeholder="Tu nombre *" required>
+                        <div class="validation"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <div class="form-group">
+                        <label for="inputEmail">Correo electrónico</label>
+                        <input type="email" name="email" class="form-control form-control-lg form-control-a" id="inputEmail" placeholder="Tu email *" required>
+                        <div class="validation"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                      <div class="form-group">
+                        <label for="inputSubject">Asunto</label>
+                        <input type="text" name="subject" class="form-control form-control-lg form-control-a" id="inputSubject" placeholder="Asunto">
+                        <div class="validation"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                      <div class="form-group">
+                        <label for="inputMessage">Mensaje</label>
+                        <textarea name="message" class="form-control" id="inputMessage" placeholder="Tu mensaje *" rows="5" required></textarea>
+                        <div class="validation"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-contact-cta">Enviar mensaje</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--/ Contact End /-->
+
+<!--/ footer Star /-->
+<section class="section-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-md-4">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Cle_Broker</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="w-text-a color-text-a">
+              Encuentra tu hogar ideal. Venta y arriendo de casas, apartamentos y oficinas.
+            </p>
+          </div>
+          <div class="w-footer-a">
+            <ul class="list-unstyled">
+              <li class="color-a">
+                <span class="color-text-a">Email: </span> cle23gallo@gmail.com</li>
+              <li class="color-a">
+                <span class="color-text-a">Teléfono: </span> +57 300 3137 616</li>
+              <li class="color-a">
+                <span class="color-text-a">Dirección: </span> Bogotá, Colombia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Enlaces Rápidos</h3>
+          </div>
+          <div class="w-body-a">
+            <div class="w-body-a">
+              <ul class="list-unstyled">
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="index.html">Inicio</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="sobre-nosotros.html">Sobre Nosotros</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="contacto.html">Contacto</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="servicios.html">Servicios</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="faq.html">FAQ</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Horario de Atención</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="color-text-a">
+              Lunes a Viernes: 8:00 AM - 5:00 PM<br>
+              Sábados: 9:00 AM - 2:00 PM<br>
+            </p>
+          </div>
+          <div class="w-body-a">
+            <div class="socials-footer d-flex">
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="https://www.facebook.com/clemencia.gallocastillo.5?rdid=sZ3pIjxP7txkswYE&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1F2x97pYGb%2F#" class="link-one">
+                    <i class="fa fa-facebook" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://www.instagram.com/gallocastilloclemencia?igsh=cjdzZTN0c2NsaDBj" class="link-one">
+                    <i class="fa fa-instagram" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://api.whatsapp.com/send?phone=573003137616" class="link-one">
+                    <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="copyright-footer">
+          <p class="copyright color-text-a">
+            &copy; Copyright
+            <span class="color-a">Cle_Broker</span> Todos los derechos reservados. 2025
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/ Footer End /-->
+
+  
+  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+  <div id="preloader"></div>
+
+  <!-- JavaScript Libraries -->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/jquery/jquery-migrate.min.js"></script>
+  <script src="lib/popper/popper.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/scrollreveal/scrollreveal.min.js"></script>
+  <!-- Contact Form JavaScript File -->
+  <script src="contactform/contactform.js"></script>
+
+  <!-- Template Main Javascript File -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

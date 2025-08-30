@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cle_Broker - Encuentra tu hogar ideal</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="inmobiliaria, venta, arriendo, casas, apartamentos, oficinas, bogotá, colombia" name="keywords">
+  <meta content="Encuentra tu hogar ideal. Venta y arriendo de casas, apartamentos y oficinas en Bogotá y toda Colombia." name="description">
+
+  <!-- Favicons -->
+  <link href="img/32.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+  <!-- Bootstrap CSS File -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Libraries CSS Files -->
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Main Stylesheet File -->
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Fondo dinámico con múltiples gradientes y patrones */
+    body {
+      background: linear-gradient(120deg, #f8fafc 0%, #f1f5f9 30%, #e2e8f0 100%);
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(50, 130, 246, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(46, 202, 106, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0.1) 0),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0.1) 0);
+      background-position: 0 0, 10px 10px;
+      background-origin: padding-box;
+      background-clip: border-box;
+      background-size: 20px 20px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    /* ESTILOS PARA EL CARRUSEL - TEXTO EN BLANCO */
+    .intro-body {
+      color: white !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .intro-title-top {
+      color: white !important;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem !important;
+    }
+    
+    .intro-title {
+      color: white !important;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+    
+    .intro-title .color-b {
+      color: white !important;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      font-weight: 800;
+    }
+    
+    .intro-subtitle {
+      color: white !important;
+    }
+    
+    .intro-price {
+      margin-top: 2rem;
+    }
+    
+    /* Mejoras de estilo adicionales */
+    .improved-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 100%;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .improved-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(50, 130, 246, 0.15);
+    }
+    
+    /* BOTONES CORREGIDOS - Versión mejorada */
+    .improved-btn {
+      border-radius: 30px;
+      padding: 12px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      border: none;
+    }
+    
+    .improved-btn-primary {
+      background: linear-gradient(135deg, #3282F6 0%, #2eca6a 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(50, 130, 246, 0.3);
+    }
+    
+    .improved-btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2eca6a 0%, #3282F6 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .improved-btn-primary:hover::before {
+      opacity: 1;
+    }
+    
+    .improved-btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(50, 130, 246, 0.4);
+    }
+    
+    .improved-btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 10px rgba(50, 130, 246, 0.4);
+    }
+    
+    .feature-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, #3282F6 0%, #2eca6a 100%);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(50, 130, 246, 0.3);
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .testimonial-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(50, 130, 246, 0.05) 0%, rgba(46, 202, 106, 0.05) 100%);
+      border-radius: 0 0 0 80px;
+    }
+    
+    .client-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+      border: 3px solid #f1f5f9;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #3282F6;
+      margin-bottom: 0;
+    }
+    
+    .stats-text {
+      color: #555;
+      font-size: 1rem;
+    }
+    
+    .newsletter-form {
+      background: linear-gradient(135deg, rgba(50, 130, 246, 0.9) 0%, rgba(46, 202, 106, 0.9) 100%);
+      border-radius: 12px;
+      padding: 30px;
+      color: white;
+      box-shadow: 0 10px 30px rgba(50, 130, 246, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .newsletter-form::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(45deg);
+      top: -50%;
+      left: -50%;
+      z-index: 1;
+    }
+    
+    .newsletter-form > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    /* Nuevos estilos para el footer */
+    .section-footer {
+      background: linear-gradient(135deg, #2a6fd3 0%, #3282F6 100%);
+      color: white;
+      padding: 60px 0 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section-footer::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      top: -10px;
+      left: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M500,97C126.7,96.3,0,100.3,0,100.3V0l1000,0v100.3C1000,100.3,873.3,97.7,500,97z' fill='%23f8fafc'%3E%3C/path%3E%3C/svg%3E");
+      background-size: 1000px 100px;
+    }
+    
+    .section-footer .color-text-a,
+    .section-footer .color-a {
+      color: white !important;
+    }
+    
+    .section-footer .w-title-a {
+      color: white !important;
+    }
+    
+    .section-footer .list-unstyled a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.3s;
+    }
+    
+    .section-footer .list-unstyled a:hover {
+      color: white;
+      text-decoration: none;
+    }
+    
+    footer {
+      background-color: #1e5cad;
+      color: white;
+      padding: 20px 0;
+    }
+    
+    footer .copyright,
+    footer .credits,
+    footer .credits a {
+      color: white !important;
+    }
+    
+    /* ESTILOS ACTUALIZADOS PARA LOS CUADROS DE SERVICIOS */
+    .service-card-container {
+      padding: 0 15px;
+      margin-bottom: 30px;
+    }
+    
+    .service-card {
+      border-radius: 12px;
+      padding: 30px 25px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, #3282F6, #2eca6a);
+      transition: width 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(50, 130, 246, 0.15);
+    }
+    
+    .service-card:hover::before {
+      width: 100%;
+      opacity: 0.05;
+    }
+    
+    .card-header-c {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-box-ico {
+      padding: 15px;
+      margin-right: 20px;
+      background: linear-gradient(135deg, #3282F6, #2eca6a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      height: 80px;
+      box-shadow: 0 5px 15px rgba(50, 130, 246, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .service-card:hover .card-box-ico {
+      transform: scale(1.1);
+    }
+    
+    .card-box-ico span {
+      font-size: 40px;
+      color: white;
+    }
+    
+    .card-title-c {
+      flex-grow: 1;
+    }
+    
+    .card-title-c .title-c {
+      font-size: 24px;
+      margin: 0;
+      color: #3282F6;
+      font-weight: 700;
+    }
+    
+    .card-body-c {
+      flex-grow: 1;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-body-c .content-c {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .card-footer-c {
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-footer-c .link-a {
+      color: #3282F6;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+    
+    .card-footer-c .link-a:hover {
+      color: #2eca6a;
+    }
+    
+    .card-footer-c .link-a span {
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    
+    .card-footer-c .link-a:hover span {
+      transform: translateX(5px);
+    }
+    
+    /* Secciones con fondo alternado */
+    .section-services, .section-property {
+      background: white;
+      border-radius: 12px;
+      margin: 30px 0;
+      padding: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section-services::before, .section-property::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      top: 0;
+      left: 0;
+      background: linear-gradient(to right, #3282F6, #2eca6a);
+    }
+    
+    /* Mejoras en el carrusel principal */
+    .intro-carousel .owl-dots {
+      bottom: 40px !important;
+    }
+    
+    .intro-carousel .carousel-item-a {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    /* Efectos de superposición mejorados */
+    .overlay-a {
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.7) 100%);
+    }
+    
+    /* Animación sutil para elementos al cargar */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animated-element {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    /* Retrasos para animaciones escalonadas */
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
+
+<body>
+
+  <div class="click-closed"></div>
+  
+
+  <!--/ Nav Star /-->
+<nav class="navbar navbar-default navbar-trans navbar-expand-lg fixed-top">
+  <div class="container">
+    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
+      aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="navbar-brand" href="index.html">
+      <img src="img/sinfondologo.png" alt="Cle_Broker" style="height: 160px;">
+    </a>
+    <div class="navbar-collapse collapse justify-content-center" id="navbarDefault">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="sobre-nosotros.html">Sobre Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contacto.html">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="servicios.html">Servicios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </li>
+      </ul>
+    </div>
+    <!-- Eliminado el botón de búsqueda (lupa) -->
+  </div>
+</nav>
+<!--/ Nav End /-->
+
+  <!--/ Carousel Star /-->
+  <div class="intro intro-carousel">
+    <div id="carousel" class="owl-carousel owl-theme">
+      <div class="carousel-item-a intro-item bg-image" style="background-image: url(img/1702.jpg)">
+        <div class="overlay overlay-a"></div>
+        <div class="intro-content display-table">
+          <div class="table-cell">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-8">
+                  <div class="intro-body">
+                    <p class="intro-title-top">Bogotá, Colombia
+                    <h1 class="intro-title mb-4">
+                      Apartamento en Calle 170
+                      <br> Moderno y Amplio</h1>
+                    <p class="intro-subtitle intro-price">
+                      <a href="contacto.html" class="improved-btn improved-btn-primary animated-element delay-1">Contactanos!</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item-a intro-item bg-image" style="background-image: url(img/apt5.jpg)">
+        <div class="overlay overlay-a"></div>
+        <div class="intro-content display-table">
+          <div class="table-cell">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-8">
+                  <div class="intro-body">
+                    <p class="intro-title-top">Bogotá, Colombia
+                    <h1 class="intro-title mb-4">
+                     Apartamento Premium en Zona Exclusiva
+                      <br> Con Vista Panorámica</h1>
+                    <p class="intro-subtitle intro-price">
+                      <a href="contacto.html" class="improved-btn improved-btn-primary animated-element delay-1">Contactanos!</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--/ Carousel end /-->
+
+  <!--/ Services Star /-->
+  <section class="section-services section-t8">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="title-wrap d-flex justify-content-between">
+            <div class="title-box">
+              <h2 class="title-a">Nuestros Servicios</h2>
+            </div>
+            <div class="title-link">
+              <a href="servicios.html">Ver todos los servicios
+                <span class="ion-ios-arrow-forward"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-1">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-home"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Venta</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                Encuentra la propiedad perfecta para ti. Contamos con una amplia selección de casas, apartamentos y oficinas en venta en las mejores ubicaciones de Bogotá y Colombia.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-2">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-key"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Arriendo</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                Ofrecemos propiedades en arriendo para todos los presupuestos. Desde estudios acogedores hasta amplias casas familiares en las mejores zonas.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-3">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-building-o"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Proyectos</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                Descubre nuestros proyectos de vivienda nuevos. Invierte en propiedades con las mejores amenities y plusvalía garantizada en desarrollo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--/ Services End /-->
+
+  <!-- Resto del código se mantiene igual -->
+  <!--/ Property Star /-->
+  <section class="section-property section-t8">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="title-wrap d-flex justify-content-between">
+            <div class="title-box">
+              <h2 class="title-a">Propiedades Destacadas</h2>
+            </div>
+            <div class="title-link">
+              <a href="servicios.html">Todas las Propiedades
+                <span class="ion-ios-arrow-forward"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="property-carousel" class="owl-carousel owl-theme">
+        <div class="carousel-item-b">
+          <div class="card-box-a card-shadow improved-card animated-element delay-1">
+            <div class="feature-badge">Destacado</div>
+            <div class="img-box-a">
+              <img src="img/1702.jpg" alt="Apartamento en Calle 170" class="img-a img-fluid">
+            </div>
+            <div class="card-overlay">
+              <div class="card-overlay-a-content">
+                <div class="card-header-a">
+                  <h2 class="card-title-a">
+                    <a href="property-single.html">Apartamento en Calle 170
+                      <br /> Bogotá</a>
+                  </h2>
+                </div>
+                <div class="card-body-a">
+                  <div class="price-box d-flex">
+                    <span class="price-a">Venta | $ 680.000.000</span>
+                  </div>
+                  <a href="servicios.html" class="link-a">Click para ver
+                    <span class="ion-ios-arrow-forward"></span>
+                  </a>
+                </div>
+                <div class="card-footer-a">
+                  <ul class="card-info d-flex justify-content-around">
+                    <li>
+                      <h4 class="card-info-title">Área</h4>
+                      <span>280m
+                        <sup>2</sup>
+                      </span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Habs</h4>
+                      <span>4</span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Baños</h4>
+                      <span>3</span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Garajes</h4>
+                      <span>2</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item-b">
+          <div class="card-box-a card-shadow improved-card animated-element delay-2">
+            <div class="feature-badge">Nuevo</div>
+            <div class="img-box-a">
+              <img src="img/apt4.jpg" alt="Apartamento 2" class="img-a img-fluid">
+            </div>
+            <div class="card-overlay">
+              <div class="card-overlay-a-content">
+                <div class="card-header-a">
+                  <h2 class="card-title-a">
+                    <a href="Servicios.html">Apartamento Premium
+                      <br /> Bogotá Norte</a>
+                  </h2>
+                </div>
+                <div class="card-body-a">
+                  <div class="price-box d-flex">
+                    <span class="price-a">Arriendo | $ 2.800.000/mes</span>
+                  </div>
+                  <a href="servicios.html" class="link-a">Click para ver
+                    <span class="ion-ios-arrow-forward"></span>
+                  </a>
+                </div>
+                <div class="card-footer-a">
+                  <ul class="card-info d-flex justify-content-around">
+                    <li>
+                      <h4 class="card-info-title">Área</h4>
+                      <span>85m
+                        <sup>2</sup>
+                      </span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Habs</h4>
+                      <span>2</span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Baños</h4>
+                      <span>2</span>
+                    </li>
+                    <li>
+                      <h4 class="card-info-title">Parqueaderos</h4>
+                      <span>1</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--/ Property End /-->
+
+  <!--/ Call to Action /-->
+  <section class="section-t8">
+    <div class="container">
+      <div class="newsletter-form">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center">
+            <h3>¿Buscas una propiedad específica?</h3>
+            <p>Déjanos tus datos y te contactaremos con las mejores opciones disponibles</p>
+            <form class="form-a">
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <input type="text" class="form-control form-control-lg" placeholder="Tu nombre" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input type="email" class="form-control form-control-lg" placeholder="Tu email" required>
+                </div>
+                <div class="col-md-12 mb-2">
+                  <textarea class="form-control" placeholder="¿Qué tipo de propiedad buscas?" rows="4"></textarea>
+                </div>
+                <div class="col-md-12">
+                  <button type="submit" class="improved-btn improved-btn-primary">Enviar solicitud</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!--/ footer Star /-->
+<section class="section-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-md-4">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Cle_Broker</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="w-text-a color-text-a">
+              Encuentra tu hogar ideal. Venta y arriendo de casas, apartamentos y oficinas.
+            </p>
+          </div>
+          <div class="w-footer-a">
+            <ul class="list-unstyled">
+              <li class="color-a">
+                <span class="color-text-a">Email: </span> cle23gallo@gmail.com</li>
+              <li class="color-a">
+                <span class="color-text-a">Teléfono: </span> +57 300 3137 616</li>
+              <li class="color-a">
+                <span class="color-text-a">Dirección: </span> Bogotá, Colombia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Enlaces Rápidos</h3>
+          </div>
+          <div class="w-body-a">
+            <div class="w-body-a">
+              <ul class="list-unstyled">
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="index.html">Inicio</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="sobre-nosotros.html">Sobre Nosotros</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="contacto.html">Contacto</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="servicios.html">Servicios</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="faq.html">FAQ</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Horario de Atención</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="color-text-a">
+              Lunes a Viernes: 8:00 AM - 5:00 PM<br>
+              Sábados: 9:00 AM - 2:00 PM<br>
+            </p>
+          </div>
+          <div class="w-body-a">
+            <div class="socials-footer d-flex">
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="https://www.facebook.com/clemencia.gallocastillo.5?rdid=sZ3pIjxP7txkswYE&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1F2x97pYGb%2F#" class="link-one">
+                    <i class="fa fa-facebook" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://www.instagram.com/gallocastilloclemencia?igsh=cjdzZTN0c2NsaDBj" class="link-one">
+                    <i class="fa fa-instagram" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://api.whatsapp.com/send?phone=573003137616" class="link-one">
+                    <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="copyright-footer">
+          <p class="copyright color-text-a">
+            &copy; Copyright
+            <span class="color-a">Cle_Broker</span> Todos los derechos reservados. 2025
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/ Footer End /-->
+  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+  <div id="preloader"></div>
+
+  <!-- JavaScript Libraries -->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/jquery/jquery-migrate.min.js"></script>
+  <script src="lib/popper/popper.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/scrollreveal/scrollreveal.min.js"></script>
+  <!-- Contact Form JavaScript File -->
+  <script src="contactform/contactform.js"></script>
+
+  <!-- Template Main Javascript File -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

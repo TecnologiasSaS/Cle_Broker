@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sobre Nosotros - Cle_Broker</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="inmobiliaria, sobre nosotros, misión, visión, valores, equipo, historia" name="keywords">
+  <meta content="Conoce más sobre Cle_Broker: nuestra historia, misión, visión, valores y equipo de trabajo especializado en bienes raíces." name="description">
+
+  <!-- Favicons -->
+  <link href="img/32.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+  <!-- Bootstrap CSS File -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Libraries CSS Files -->
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Main Stylesheet File -->
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Estilos mejorados para Sobre Nosotros */
+    .improved-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .improved-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .team-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #f8f9fa;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .value-icon {
+      font-size: 2.5rem;
+      color: #3282F6;
+      margin-bottom: 15px;
+    }
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      background: #3282F6;
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .timeline-content {
+      position: relative;
+      width: 45%;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .timeline-item:nth-child(odd) .timeline-content {
+      left: 0;
+    }
+    .timeline-item:nth-child(even) .timeline-content {
+      left: 55%;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      background: #3282F6;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .stats-box {
+      text-align: center;
+      padding: 30px 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #3282F6;
+      margin-bottom: 0;
+    }
+    .stats-text {
+      color: #555;
+      font-size: 1rem;
+    }
+    
+    /* ESTILOS PARA LAS TARJETAS DE MISIÓN, VISIÓN Y VALORES (igual que en index.html) */
+    .service-card-container {
+      padding: 0 15px;
+      margin-bottom: 30px;
+    }
+    
+    .service-card {
+      border-radius: 12px;
+      padding: 30px 25px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, #3282F6, #2eca6a);
+      transition: width 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(50, 130, 246, 0.15);
+    }
+    
+    .service-card:hover::before {
+      width: 100%;
+      opacity: 0.05;
+    }
+    
+    .card-header-c {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-box-ico {
+      padding: 15px;
+      margin-right: 20px;
+      background: linear-gradient(135deg, #3282F6, #2eca6a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      height: 80px;
+      box-shadow: 0 5px 15px rgba(50, 130, 246, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .service-card:hover .card-box-ico {
+      transform: scale(1.1);
+    }
+    
+    .card-box-ico span {
+      font-size: 40px;
+      color: white;
+    }
+    
+    .card-title-c {
+      flex-grow: 1;
+    }
+    
+    .card-title-c .title-c {
+      font-size: 24px;
+      margin: 0;
+      color: #3282F6;
+      font-weight: 700;
+    }
+    
+    .card-body-c {
+      flex-grow: 1;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-body-c .content-c {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .card-footer-c {
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .card-footer-c .link-a {
+      color: #3282F6;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+    
+    .card-footer-c .link-a:hover {
+      color: #2eca6a;
+    }
+    
+    .card-footer-c .link-a span {
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    
+    .card-footer-c .link-a:hover span {
+      transform: translateX(5px);
+    }
+    
+    /* NUEVO ESTILO PARA LA SECCIÓN ABOUT STAR - CUADRO CON FONDO (estilo Call to Action) */
+    .about-cta {
+      background: linear-gradient(135deg, rgba(50, 130, 246, 0.9) 0%, rgba(46, 202, 106, 0.9) 100%);
+      border-radius: 12px;
+      padding: 50px;
+      color: white;
+      box-shadow: 0 15px 35px rgba(50, 130, 246, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+    
+    .about-cta::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(45deg);
+      top: -50%;
+      left: -50%;
+      z-index: 1;
+      animation: shimmer 8s infinite linear;
+    }
+    
+    @keyframes shimmer {
+      0% {
+        transform: rotate(45deg) translateX(-50%) translateY(-50%);
+      }
+      100% {
+        transform: rotate(45deg) translateX(50%) translateY(50%);
+      }
+    }
+    
+    .about-cta > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .about-cta .title-box-d .title-d {
+      color: white;
+    }
+    
+    .about-cta .title-box-d .color-d {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .about-cta .color-text-a {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .about-cta-content {
+      display: flex;
+      align-items: center;
+    }
+    
+    .about-cta-img {
+      flex: 0 0 40%;
+      padding-right: 30px;
+    }
+    
+    .about-cta-img img {
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s ease;
+    }
+    
+    .about-cta-img:hover img {
+      transform: scale(1.03);
+    }
+    
+    .about-cta-text {
+      flex: 0 0 60%;
+    }
+    
+    .about-cta-stats {
+      display: flex;
+      margin-top: 30px;
+      justify-content: space-between;
+    }
+    
+    .cta-stat {
+      text-align: center;
+      padding: 15px;
+    }
+    
+    .cta-stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: white;
+    }
+    
+    .cta-stat-text {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .about-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    .about-banner img {
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    .about-banner:hover img {
+      transform: scale(1.05);
+    }
+    .about-banner-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: white;
+    }
+    
+    /* Nuevos estilos para el footer */
+    .section-footer {
+      background-color: #3282F6;
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .section-footer .color-text-a,
+    .section-footer .color-a {
+      color: white !important;
+    }
+    
+    .section-footer .w-title-a {
+      color: white !important;
+    }
+    
+    .section-footer .list-unstyled a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.3s;
+    }
+    
+    .section-footer .list-unstyled a:hover {
+      color: white;
+      text-decoration: none;
+    }
+    
+    footer {
+      background-color: #2a6fd3;
+      color: white;
+      padding: 20px 0;
+    }
+    
+    footer .copyright,
+    footer .credits,
+    footer .credits a {
+      color: white !important;
+    }
+    
+    @media (max-width: 992px) {
+      .about-cta-content {
+        flex-direction: column;
+      }
+      
+      .about-cta-img {
+        padding-right: 0;
+        margin-bottom: 30px;
+        flex: 0 0 100%;
+      }
+      
+      .about-cta-text {
+        flex: 0 0 100%;
+      }
+      
+      .about-cta-stats {
+        flex-wrap: wrap;
+      }
+      
+      .cta-stat {
+        flex: 0 0 50%;
+        margin-bottom: 15px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+      .timeline-content {
+        width: 85%;
+        left: 15% !important;
+      }
+      .timeline-dot {
+        left: 20px;
+      }
+      
+      .about-cta {
+        padding: 30px;
+      }
+      
+      .cta-stat {
+        flex: 0 0 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="click-closed"></div>
+  
+  <!--/ Nav Star /-->
+<nav class="navbar navbar-default navbar-trans navbar-expand-lg fixed-top">
+  <div class="container">
+    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
+      aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="navbar-brand" href="index.html">
+      <img src="img/sinfondologo.png" alt="Cle_Broker" style="height: 160px;">
+    </a>
+    <div class="navbar-collapse collapse justify-content-center" id="navbarDefault">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="sobre-nosotros.html">Sobre Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contacto.html">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="servicios.html">Servicios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </li>
+      </ul>
+    </div>
+    <!-- Eliminado el botón de búsqueda (lupa) -->
+  </div>
+</nav>
+<!--/ Nav End /-->
+
+
+  <!--/ Carousel Star /-->
+<div class="intro intro-carousel" style="height: 36.5vh;">
+  <div id="carousel" class="owl-carousel owl-theme">
+    <div class="carousel-item-a intro-item bg-image" style="background-image: url(img/conocenos.png)">
+      <div class="overlay overlay-a"></div>
+      <div class="intro-content display-table">
+        <div class="table-cell">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-8 mx-auto text-center">
+                <div class="intro-body">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--/ Carousel end /-->
+
+<div class="col-md-12 col-lg-4">
+  <nav aria-label="breadcrumb" class="breadcrumb-box d-flex justify-content-lg-end">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="index.html">Inicio</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        Sobre Nosotros
+      </li>
+    </ol>
+  </nav>
+</div>
+
+   <!--/ About Star /-->
+  <section class="section-about">
+    <div class="container">
+      <div class="about-cta">
+        <div class="about-cta-content">
+          <div class="about-cta-img">
+            <img src="img/logo.png" alt="Nuestro equipo" class="img-fluid">
+          </div>
+          <div class="about-cta-text">
+            <div class="title-box-d">
+              <h3 class="title-d">Quienes
+                <span class="color-d">Somos</span>
+              </h3>
+            </div>
+            <p class="color-text-a">
+              Somos una empresa, orientada a la venta y arriendo de Casas, Apartamentos, Locales, Lotes y oficinas.
+              Nos destacamos por ofrecer excelente antencion y manejo de la informacion de manera veraz y equilibrada.
+            </p>
+            <p class="color-text-a">
+              Nuestra experiencia nos ha permitido entender las necesidades específicas de cada cliente, 
+              ofreciendo solpersonalizadas y un servicio de calidad que nos distingue en el sector inmobiliario.
+            </p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--/ About End /-->
+
+  
+
+  <!--/ Mission Vision Star /-->
+  <section class="section-services section-t8">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="title-wrap d-flex justify-content-between">
+            <div class="title-box">
+              <h2 class="title-a">Nuestra Filosofía</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-1">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-bullseye"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Misión</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                Transformar el mercado inmobiliario prestando un servicio integral con garantías, 
+                innovación y transparencia. Nos dedicamos a conectar a las personas con sus hogares 
+                ideales, brindando asesoría experta y soluciones personalizadas que superen expectativas.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-2">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-eye"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Visión</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                Para 2025, ser la inmobiliaria líder en innovación tecnológica y satisfacción al cliente 
+                a nivel nacional. Expandir nuestro alcance mediante el uso estratégico de inteligencia 
+                artificial y herramientas digitales que faciliten el acceso a propiedades de calidad 
+                en todo el territorio colombiano.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card-container">
+          <div class="service-card animated-element delay-3">
+            <div class="card-header-c d-flex">
+              <div class="card-box-ico">
+                <span class="fa fa-diamond"></span>
+              </div>
+              <div class="card-title-c align-self-center">
+                <h2 class="title-c">Valores</h2>
+              </div>
+            </div>
+            <div class="card-body-c">
+              <p class="content-c">
+                <strong>Integridad:</strong> Actuamos con honestidad y transparencia en todas nuestras transacciones.<br>
+                <strong>Excelencia:</strong> Buscamos superar expectativas en cada servicio que brindamos.<br>
+                <strong>Innovación:</strong> Adoptamos tecnología y métodos avanzados aplicando IA.<br>
+                <strong>Compromiso:</strong> Nos dedicamos por completo a lograr los objetivos de nuestros clientes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--/ Mission Vision End /-->
+
+  <!--/ Call to Action /-->
+  <section class="section-t8">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+          <h2 class="title-a">¿Listo para encontrar tu propiedad ideal?</h2>
+          <p class="color-text-a">Nuestro equipo está listo para ayudarte a encontrar el hogar perfecto o vender tu propiedad al mejor precio.</p>
+          <a href="contacto.html" class="btn btn-a">Contáctanos hoy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!--/ footer Star /-->
+<section class="section-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-md-4">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Cle_Broker</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="w-text-a color-text-a">
+              Encuentra tu hogar ideal. Venta y arriendo de casas, apartamentos y oficinas.
+            </p>
+          </div>
+          <div class="w-footer-a">
+            <ul class="list-unstyled">
+              <li class="color-a">
+                <span class="color-text-a">Email: </span> cle23gallo@gmail.com</li>
+              <li class="color-a">
+                <span class="color-text-a">Teléfono: </span> +57 300 3137 616</li>
+              <li class="color-a">
+                <span class="color-text-a">Dirección: </span> Bogotá, Colombia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Enlaces Rápidos</h3>
+          </div>
+          <div class="w-body-a">
+            <div class="w-body-a">
+              <ul class="list-unstyled">
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="index.html">Inicio</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="sobre-nosotros.html">Sobre Nosotros</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="contacto.html">Contacto</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="servicios.html">Servicios</a>
+                </li>
+                <li class="item-list-a">
+                  <i class="fa fa-angle-right"></i> <a href="faq.html">FAQ</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 section-md-t3">
+        <div class="widget-a">
+          <div class="w-header-a">
+            <h3 class="w-title-a text-brand">Horario de Atención</h3>
+          </div>
+          <div class="w-body-a">
+            <p class="color-text-a">
+              Lunes a Viernes: 8:00 AM - 5:00 PM<br>
+              Sábados: 9:00 AM - 2:00 PM<br>
+            </p>
+          </div>
+          <div class="w-body-a">
+            <div class="socials-footer d-flex">
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="https://www.facebook.com/clemencia.gallocastillo.5?rdid=sZ3pIjxP7txkswYE&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1F2x97pYGb%2F#" class="link-one">
+                    <i class="fa fa-facebook" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://www.instagram.com/gallocastilloclemencia?igsh=cjdzZTN0c2NsaDBj" class="link-one">
+                    <i class="fa fa-instagram" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://api.whatsapp.com/send?phone=573003137616" class="link-one">
+                    <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="copyright-footer">
+        <p class="copyright color-text-a">
+          &copy; Copyright
+          <span class="color-a">Cle_Broker</span> Todos los derechos reservados. 2025
+        </p>
+      </div>
+    </div>
+  </div>
+  </div>
+</footer>
+<!--/ Footer End /-->
+
+  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+  <div id="preloader"></div>
+
+  <!-- JavaScript Libraries -->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/jquery/jquery-migrate.min.js"></script>
+  <script src="lib/popper/popper.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/scrollreveal/scrollreveal.min.js"></script>
+  <!-- Contact Form JavaScript File -->
+  <script src="contactform/contactform.js"></script>
+
+  <!-- Template Main Javascript File -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
